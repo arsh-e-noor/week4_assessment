@@ -1,0 +1,36 @@
+---
+- name: Configure EC2 and Deploy Website
+  hosts: web
+  become: yes
+
+  tasks:
+
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Start nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Copy index.html
+      copy:
+        src: files/index.html
+        dest: /var/www/html/index.html
+
+    - name: Copy style.css
+      copy:
+        src: files/style.css
+        dest: /var/www/html/style.css
+
+    - name: Restart nginx
+      service:
+        name: nginx
+        state: restarted
